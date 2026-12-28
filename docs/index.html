@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';connect-src 'self';frame-src https://w.soundcloud.com;object-src 'none';base-uri 'none';form-action 'none';style-src 'self' 'unsafe-inline'">
+<title>BARELO — Producer, Songwriter & Sound Engineer</title>
+<link rel="icon" href="mark.svg">
+<link rel="preload" as="image" href="quick/noon2.webp">
+<link rel="preload" as="image" href="quick/crowd.webp">
+<link rel="preload" as="image" href="quick/show2.webp">
+<link rel="preload" as="image" href="quick/night.webp">
+<script src="theme.js?v=instant"></script>
+<link rel="stylesheet" href="main.css">
+<link rel="stylesheet" href="style.css?v=instant">
+<script type="module" src="main.js?v=instant"></script>
+</head>
+<body>
+<main>
+<section id="home">
+<div class="scene" aria-hidden="true">
+<div class="still"></div>
+<video muted playsinline loop preload="none"></video>
+<div class="artist"><img class="lights" data-photo="2" fetchpriority="high" width="1600" height="1066" alt=""></div>
+</div>
+<header>
+<a href="#home" aria-label="Barelo home"><img class="mark" alt="" src="mark.svg"></a>
+<nav id="links"><a href="#home" aria-current="page">Home</a><a href="#music">Music</a><a href="sounds.html">Sounds</a><a href="lessons.html">Lessons</a><a href="#about">About</a></nav>
+<button id="theme" aria-label="Switch to light mode" title="Switch to light mode">
+<svg class="sun" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
+<svg class="moon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20.9 14.1A9.2 9.2 0 0 1 9.9 3a9.2 9.2 0 1 0 11 11.1Z"/></svg>
+</button>
+<button id="menu" aria-expanded="false" aria-controls="links" aria-label="Menu">☰</button>
+</header>
+<div class="intro">
+<div class="genre">EDM <i></i> House <i></i> Melodic</div>
+<h1><img src="word.svg" alt="BARELO"></h1>
+<p>Producer <b>•</b> Songwriter <b>•</b> Sound Engineer</p>
+<div class="actions">
+<a href="sounds.html" class="pill primary"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" viewBox="0 0 24 24"><path d="m12 2 10 5v10l-10 5-10-5V7zM2 7l10 5 10-5M12 12v10M7 4.5l10 5"/></svg>Explore sounds</a>
+<a href="lessons.html" class="pill"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5zM6 11v6q6 5 12 0v-6m4-2v8"/></svg>View lessons</a>
+</div></div>
+<div class="base">
+<a href="#music" class="scroll"><span>↓</span>Scroll to explore</a>
+<button id="motion" aria-label="Pause motion" title="Pause motion" hidden>||</button>
+</div>
+</section>
+<section id="music" class="block"><div class="genre">01 / Music</div><h2>Releases</h2>
+<button class="row"><span>Mars</span><small>BARELO</small><span class="play"></span></button>
+<button class="row"><span>Fallout</span><small>BARELO</small><span class="play"></span></button>
+</section>
+<section id="about" class="block"><div class="genre">02 / About</div><h2>BARELO</h2><p>BARELO is a producer, songwriter and sound engineer working across EDM, house and melodic electronic music. His studio library brings the elements of a track into your own sessions, from the first drum pattern to the final mix.</p><div class="gallery"><img loading="lazy" data-photo="0" alt="BARELO on stage behind the decks"><img loading="lazy" data-photo="3" alt="BARELO performing with his arms raised"></div><p class="credit">Live photography by Idan Horta · MEGATICKETS</p><a href="#home" class="pill">Back to stage ↑</a></section>
+</main>
+<aside hidden id="stream" aria-label="Music player">
+<div><strong id="track" aria-live="polite">Music player</strong><button id="close" aria-label="Stop and close player">×</button></div>
+<section id="permission">
+<p>Play here with SoundCloud. The embedded player may use cookies and collect listening data.</p>
+<button id="allow" class="pill primary"><span class="play"></span>Load player &amp; play</button>
+</section>
+<div id="widget"></div>
+<p id="tip" hidden>Use the orange play button above if playback doesn’t start.</p>
+</aside>
+<noscript><style>#menu,.row{display:none}nav{display:flex!important}</style>Enable JavaScript for the music player.</noscript>
+</body></html>

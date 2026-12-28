@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';connect-src 'self';frame-src 'none';object-src 'none';base-uri 'none';form-action 'none';style-src 'self' 'unsafe-inline'">
+<title>Production lessons — BARELO</title>
+<link rel="icon" href="mark.svg">
+<script src="theme.js?v=instant"></script>
+<link rel="stylesheet" href="main.css">
+<link rel="stylesheet" href="style.css?v=instant">
+<script type="module" src="main.js?v=instant"></script>
+</head>
+<body class="library lessons">
+<header>
+<a href="./#home" aria-label="Barelo home"><img class="mark" alt="" src="mark.svg"></a>
+<nav id="links"><a href="./#home">Home</a><a href="./#music">Music</a><a href="sounds.html">Sounds</a><a href="lessons.html" aria-current="page">Lessons</a><a href="./#about">About</a></nav>
+<button id="theme" aria-label="Switch to light mode" title="Switch to light mode">
+<svg class="sun" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
+<svg class="moon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20.9 14.1A9.2 9.2 0 0 1 9.9 3a9.2 9.2 0 1 0 11 11.1Z"/></svg>
+</button>
+<button id="menu" aria-expanded="false" aria-controls="links" aria-label="Menu">☰</button>
+</header>
+
+<main>
+<section class="banner">
+<div class="genre">BARELO / lessons</div>
+<h1>Production lessons</h1>
+</section>
+<section class="collection" aria-label="Production lessons">
+<div class="filters" hidden>
+<div class="categories" role="group" aria-label="Filter by category"><button aria-pressed="true">All</button></div>
+<input type="search" aria-label="Search lessons" placeholder="Search lessons">
+</div>
+<details data-category="Rhythm"><summary><small>Rhythm</small>Build a house groove</summary><p>Set your tempo to 126 BPM. Load the kick from <a href="sounds.html#impact">Impact drums</a> on every quarter note and place the clap on beats two and four. Add a hat halfway between each kick. Loop two bars, then lower every second hat by 3 dB. Listen to how the quieter hits change the pulse.</p></details>
+<details data-category="Songwriting"><summary><small>Songwriting</small>Write a melodic hook</summary><p>Unzip <a href="sounds.html#glass">Glass pluck</a>, keep both files together and load Glass.sfz in an SFZ sampler and make a one-bar MIDI clip. Enter D4, A4, F4 and E4 as eighth notes, then repeat the phrase with C5 in place of E4. Leave the final eighth note empty every fourth bar to make space for the next downbeat.</p></details>
+<details data-category="Mixing"><summary><small>Mixing</small>Give the kick room in the mix</summary><p>Put a compressor on the bass and select the kick as its sidechain input. Start at a 4:1 ratio, 2 ms attack and 120 ms release. Lower the threshold until each kick pulls the bass down about 4 dB. Match the output level and bypass the compressor to compare.</p></details>
+
+<p id="empty" role="status" hidden>No matching lessons. <button>Clear filters</button></p>
+</section>
+</main>
+<footer><a href="./">← Home</a><a href="sounds.html">Explore sounds →</a></footer>
+</body></html>

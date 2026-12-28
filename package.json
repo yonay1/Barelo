@@ -1,0 +1,19 @@
+{
+  "name": "barelo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.js",
+    "pages": "npm run build && node publish-snapshot.js"
+  },
+  "dependencies": {
+    "@fontsource-variable/space-grotesk": "5.2.8",
+    "gsap": "3.13.0",
+    "lenis": "1.3.11",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}
