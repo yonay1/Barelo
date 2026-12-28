@@ -35,3 +35,23 @@ for(const [id,{origin:[x,y],offset:[dx,dy],portrait,outfit,wall:[left,up,width,h
  <image mask="url(#head)" width="1600" height="${h}" xlink:href="data:image/jpeg;base64,${asset('public/show'+id+'.jpg')}"/>
 </svg>`)
 }
+
+writeFileSync('dist/wordstage.svg',`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1584" height="1028" viewBox="0 0 1584 1028">
+ <defs>
+  <linearGradient id="edges"><stop offset="10%" stop-color="black"/><stop offset="17%" stop-color="white"/><stop offset="84%" stop-color="white"/><stop offset="91%" stop-color="black"/></linearGradient>
+  <mask id="stage"><rect width="1584" height="1028" fill="url(#edges)"/></mask>
+  <image id="wall" x="-15" y="-17" width="1600" height="1066" preserveAspectRatio="none" xlink:href="data:image/webp;base64,${asset('art/day0.webp')}"/>
+  <filter id="soft"><feGaussianBlur stdDeviation="3"/></filter>
+  <mask id="blend"><path fill="white" filter="url(#soft)" d="M651 410H891V606H797V618H670V585H631V495L651 480Z"/><path fill="white" d="M676 577H793V635H676Z"/></mask>
+ </defs>
+ <use xlink:href="#wall" mask="url(#stage)"/>
+ <g mask="url(#blend)">
+  <svg x="625" y="400" width="280" height="240" viewBox="0 0 1355 1160">
+   <defs>
+    <clipPath id="cup"><path d="M354 349L363 259L405 184Q467 128 558 158Q555 171 521 175Q448 210 431 290Q478 305 476 367L458 405Q402 414 354 349Z"/></clipPath>
+   </defs>
+   <image width="1355" height="1160" xlink:href="data:image/webp;base64,${asset('art/short.webp')}"/>
+   <image x="330" y="120" width="260" height="305" clip-path="url(#cup)" xlink:href="data:image/webp;base64,${asset('art/headphones.webp')}"/>
+  </svg>
+ </g>
+</svg>`)

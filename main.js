@@ -15,7 +15,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&links.classList.con
 
 const theme=get('#theme')
 const light=()=>document.documentElement.dataset.theme==='light'
-const photoURL=(id,day)=>day?'noon'+id+'.svg':'show'+id+'.jpg'
+const photoURL=(id,day)=>day?(home?'wordstage.svg':'noon'+id+'.svg'):'show'+id+'.jpg'
 const reelURL=()=>light()?'crowd':'night'
 // Keep both themes in the same animation frame. Toggling the root
 // attribute changes which layer paints without replacing any photo URLs.
@@ -49,7 +49,7 @@ const home=get('#home')
 const ids=home?[2]:get('.lessons')?[3]:[2,0]
 for(const day of [!light(),light()]){
  if(home)prepare('quick/'+(day?'crowd':'night')+'.webp','high')
- for(const id of ids)prepare('quick/'+(day?'noon':'show')+id+'.webp',id===2?'high':'auto')
+ for(const id of ids)prepare(home&&day?'wordstage.svg':'quick/'+(day?'noon':'show')+id+'.webp',id===2?'high':'auto')
 }
 document.querySelectorAll('img[data-photo]').forEach(mountPhoto)
 for(const id of ids){

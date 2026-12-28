@@ -199,7 +199,7 @@ footer a:hover{color:var(--red)}
 [data-theme=light] article:after{background:linear-gradient(105deg,#fffaf0fa,#fffaf0e8 65%,#fce7c978)}
 [data-theme=light] #stream{background:var(--paper);border-color:#101e3133}
 @media(min-width:761px){
- [data-theme=light] .scene :is(video,.still){width:72%;mask-image:linear-gradient(90deg,black 43%,transparent 94%)}
+ [data-theme=light] .scene :is(video,.still){width:72%;mask-image:linear-gradient(90deg,black 43%,transparent 94%),linear-gradient(transparent 30%,black 46%);mask-composite:intersect}
 }
 @media(max-width:760px){
  [data-theme=light] nav{background:var(--paper)}
@@ -265,4 +265,15 @@ html.switching :is(button,a,summary){transition:none}
  .actions .pill{padding-inline:1.8vw;font-size:clamp(10px,1.12vw,13px);gap:9px}
  .intro p{font-size:1.8vw}
  #motion{left:50%}
+}
+[data-theme=light] .artist .lights{
+ --still:none;
+ aspect-ratio:1584/1028;
+ transform:translate(-46.4%,-48%);
+}
+.mark{width:auto;height:clamp(40px,6svh,58px)}
+header a:has(.mark){display:flex;align-items:center;min-width:44px;min-height:44px}
+.intro h1{width:min(37vw,63svh);margin:1.5vw 0}
+@media (max-width:760px), (max-width:1024px) and (orientation:portrait){
+ .intro h1{width:min(70vw,31svh);margin:1.65svh auto}
 }
