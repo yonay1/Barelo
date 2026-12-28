@@ -46,22 +46,19 @@ function mountPhoto(img){
  return frame
 }
 const home=get('#home')
-const ids=home?[2,3,0]:get('.lessons')?[3]:[2,0]
+const ids=home?[2]:get('.lessons')?[3]:[2,0]
 for(const day of [!light(),light()]){
  if(home)prepare('quick/'+(day?'crowd':'night')+'.webp','high')
  for(const id of ids)prepare('quick/'+(day?'noon':'show')+id+'.webp',id===2?'high':'auto')
 }
 document.querySelectorAll('img[data-photo]').forEach(mountPhoto)
 for(const id of ids){
- if(!home||id!==2){
+ if(!home){
   prepare(photoURL(id,light()),'low')
   prepare(photoURL(id,!light()),'low')
  }
 }
 function labelTheme(){
- const credit=get('.gallery + .credit')
- if(credit) credit.textContent=(light()?'AI styling and stage · Live photography':'Live photography')+' by Idan Horta · MEGATICKETS'
-
  theme.ariaLabel=theme.title=light()?'Switch to dark mode':'Switch to light mode'
 }
 labelTheme()
@@ -156,15 +153,11 @@ if(get('#home')){
  const motion=get('#motion'),video=get('video')
  let paused=false,visible=true,stop
  // The video clock keeps the camera turns in step with the 16-second reel.
- const phone=matchMedia('(max-width:760px)')
+ const stackedHero=matchMedia('(max-width:760px), (max-width:1024px) and (orientation:portrait)')
  const artist=get('.artist')
- const shots=[
-  {name:'arms',start:3.5,end:5.5,side:1},
-  {name:'lights',start:8.5,end:10.5,side:-1},
-  {name:'stage',start:13.5,end:15.5,side:1}
- ]
- // Compositor animations move the camera between the audience and still frames.
- // The first swing has extra lead-in. Keep the text and navigation stationary.
+ // Open and close on the same portrait. Each crowd cutaway starts
+ // and ends at rest, including when playback wraps at 16 seconds.
+ const cutaways=[{start:3,end:7.3,side:1},{start:11,end:15.3,side:-1}]
  let pans=[]
  let resumeAt=null
  function syncPan(){
@@ -177,42 +170,33 @@ if(get('#home')){
  function mobileEdit(){
   for(const animation of pans)animation.cancel()
   pans=[]
-  if(!phone.matches||reduced||paused||video.readyState<2){
-    delete artist.dataset.shot
-    if(phone.matches&&!reduced&&!video.error){
-      artist.dataset.shot=shots.find(s=>(resumeAt??video.currentTime)>=s.start&&(resumeAt??video.currentTime)<s.end)?.name||'crowd'
-    }
-    return
-  }
-  if(!artist.querySelector('.arms')){
-    for(const [name,file] of [['arms',3],['stage',0]]){
-      const img=new Image()
-      img.className=name
-      img.alt=''
-      img.dataset.photo=file
-      artist.append(mountPhoto(img))
-    }
-  }
   delete artist.dataset.shot
-  const timing={duration:16000,iterations:Infinity,fill:'both'}
-  const ease='cubic-bezier(.45,0,.24,1)'
-  const reel=[]
-  for(const {name,start,end,side} of shots){
-    const a=start-(name==='arms' ? .72 : .53),b=start+.52,c=end-.47,d=end+.47
-    const camera=(time,x)=>({offset:time/16,transform:'translate3d('+(-side*x)+'vw,0,0)',easing:ease})
-    const travel=light()?15:39
-    reel.push(camera(a,0),camera(b,travel),camera(c,travel),camera(d,0))
-    const photo=(time,x,opacity)=>({offset:time/16,translate:(side*x)+'vw 0',opacity,easing:ease})
-    const image=artist.querySelector('.'+name)
-    pans.push(image.animate([
-      photo(0,48,0),photo(a,48,0),photo(b,0,1),photo(c,0,1),photo(d,48,0),photo(16,48,0)
-    ],timing))
+  if(!stackedHero.matches||reduced||video.error)return
+  if(paused||video.readyState<2){
+   const time=resumeAt??video.currentTime
+   if(cutaways.some(({start,end})=>time>=start&&time<end))artist.dataset.shot='crowd'
+   return
   }
-  pans.push(video.animate([ {offset:0,transform:'translate3d(0,0,0)'},...reel,
-    {offset:1,transform:'translate3d(0,0,0)'}],timing))
+  const timing={duration:16000,iterations:Infinity,fill:'both'}
+  const portrait=[],crowd=[]
+  const travel=light()?15:39
+  function frame(time,side,showArtist){
+   const key={offset:time/16,easing:'cubic-bezier(.45,0,.24,1)'}
+   portrait.push({...key,translate:(showArtist?0:side*48)+'vw 0',opacity:showArtist?1:0})
+   crowd.push({...key,transform:'translate3d('+(showArtist?-side*travel:0)+'vw,0,0)'})
+  }
+  frame(0,0,true)
+  for(const {start,end,side} of cutaways){
+   frame(start-.45,side,true)
+   frame(start+.45,side,false)
+   frame(end-.45,side,false)
+   frame(end+.45,side,true)
+  }
+  frame(16,0,true)
+  pans.push(artist.querySelector('.lights').animate(portrait,timing),video.animate(crowd,timing))
   syncPan()
  }
- phone.addEventListener('change',mobileEdit)
+ stackedHero.addEventListener('change',mobileEdit)
  video.addEventListener('loadedmetadata',()=>{
   if(resumeAt!==null&&resumeAt>0)video.currentTime=resumeAt
  })

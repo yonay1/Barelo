@@ -19,7 +19,7 @@ Dark mode is the default. The theme button saves a preference in local storage. 
 
 The kit, preset and lessons are demonstration content. Space Grotesk is bundled under OFL. The inline player loads after opt-in. SoundCloud supplies Mars and Fallout and may collect analytics. The iframe sandbox disallows popups and top navigation.
 
-Above 760px the hero keeps show2.jpg or noon2.svg fixed over the audience footage. On smaller screens the camera pans between crowd footage and three theme-specific shots. Reduced motion keeps the spotlight photograph still. The two color photographs are in the About gallery.
+On screens wider than 760px, except portrait tablets up to 1024px wide, the hero keeps show2.jpg or noon2.svg fixed over the audience footage. On phones and portrait tablets the camera cuts twice per loop between the crowd and the same theme-specific portrait. Reduced motion keeps the spotlight photograph still. The About gallery always uses the original show0.jpg and show3.jpg photos.
 
 The light-mode reel uses two color-graded Pexels audience clips. The stock footage illustrates the festival atmosphere. It does not document a BARELO performance.
 https://www.pexels.com/video/3722010/

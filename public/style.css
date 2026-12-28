@@ -81,10 +81,10 @@ h1{margin:20px auto 15px;max-width:470px}
 
 }
 .gallery{display:flex;gap:12px;margin-top:40px}
-.gallery .portrait{width:calc((100% - 12px)/2);object-fit:contain}
+.gallery img{width:calc((100% - 12px)/2);height:auto}
 .block .credit{font-size:13px}
 @media(max-width:760px){
-.gallery{flex-direction:column}.gallery .portrait{width:100%}
+.gallery{flex-direction:column}.gallery img{width:100%}
 }
 #motion{font-size:0}
 #motion:before{content:'';display:inline-block;width:4px;height:12px;border-inline:2px solid white;vertical-align:middle}
@@ -104,21 +104,15 @@ h1{margin:20px auto 15px;max-width:470px}
 #stream{position:fixed;bottom:22px;right:3vw;width:min(420px,94vw);padding:0 14px 14px;border:1px solid #ffffff3f;background:#101013;border-radius:14px;z-index:5;box-shadow:0 16px 60px #000a}
 #stream div{gap:10px;display:flex;align-items:center;justify-content:space-between;font-size:14px}
 #close{flex:none;width:44px;height:44px;font-size:24px}
-.artist .portrait:not(.lights){display:none}
-@media(max-width:760px){
+@media (max-width:760px), (max-width:1024px) and (orientation:portrait){
 .scene :is(video,.still),.artist{height:65%}
-.artist .portrait:not(.lights){display:block;opacity:0}
 .artist .portrait{
   inset:50% auto auto 50%;width:min(112svh,200vw,1600px);
   mask-image:linear-gradient(transparent,black 12%,black 80%,transparent 94%);
 }
-.artist .arms{transform:translate(-46%,-46%)}
-.artist .stage{transform:translate(-46%,-49%)}
 /* Extra width lets the camera traverse the audience without exposing a seam. */
 .scene :is(video,.still){width:190%;left:-45%}
-.artist[data-shot] .portrait{visibility:hidden}
-.artist[data-shot="arms"] .arms,.artist[data-shot="lights"] .lights,
-.artist[data-shot="stage"] .stage{visibility:visible;opacity:1}
+.artist[data-shot="crowd"] .portrait{visibility:hidden}
 .scene:after{background:linear-gradient(#030306b0,transparent 17%,transparent 41%,#060608 64%)}
 }
 @media(prefers-reduced-motion:reduce){.scene :is(video,.still){object-fit:cover}}
@@ -204,8 +198,13 @@ footer a:hover{color:var(--red)}
 [data-theme=light] .banner:after{background:linear-gradient(90deg,#fffaf0f7,#fffaf096 63%,transparent),linear-gradient(#dbf2ff,transparent 52%,#fffaf0)}
 [data-theme=light] article:after{background:linear-gradient(105deg,#fffaf0fa,#fffaf0e8 65%,#fce7c978)}
 [data-theme=light] #stream{background:var(--paper);border-color:#101e3133}
+@media(min-width:761px){
+ [data-theme=light] .scene :is(video,.still){width:72%;mask-image:linear-gradient(90deg,black 43%,transparent 94%)}
+}
 @media(max-width:760px){
  [data-theme=light] nav{background:var(--paper)}
+}
+@media (max-width:760px), (max-width:1024px) and (orientation:portrait){
  [data-theme=light] .artist .portrait{mask-image:linear-gradient(black 0%,black 75%,transparent 99%)}
  /* A wider field of view keeps the audience together on portrait screens. */
  [data-theme=light] .scene{background:linear-gradient(#e2f5ff 10%,#fffaf0 55%)}
@@ -213,9 +212,7 @@ footer a:hover{color:var(--red)}
  [data-theme=light] .scene:after{background:linear-gradient(#e2f5ffed,transparent 19%,transparent 39%,#fffaf0 63%)}
 }
 
-@media(min-width:761px){
- [data-theme=light] .scene :is(video,.still){width:72%;mask-image:linear-gradient(90deg,black 43%,transparent 94%)}
-}
+
 
 [data-theme=light] .intro p{background:linear-gradient(90deg,#fffaf05e,transparent);width:fit-content}
 @media(max-width:760px){[data-theme=light] .intro p{margin:auto}}
@@ -223,12 +220,8 @@ footer a:hover{color:var(--red)}
 
 /* The small still stays underneath while the chosen full-size layer decodes. */
 .portrait{display:block;position:relative;aspect-ratio:1600/1066;background:var(--still) center/cover}
-.portrait[data-photo="0"]{aspect-ratio:1600/1028;--still:url(quick/show0.webp)}
 .portrait[data-photo="2"]{--still:url(quick/show2.webp)}
-.portrait[data-photo="3"]{--still:url(quick/show3.webp)}
-[data-theme=light] .portrait[data-photo="0"]{--still:url(quick/noon0.webp)}
 [data-theme=light] .portrait[data-photo="2"]{--still:url(quick/noon2.webp)}
-[data-theme=light] .portrait[data-photo="3"]{--still:url(quick/noon3.webp)}
 .portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 html:not([data-theme=light]) .portrait .day,[data-theme=light] .portrait .night{visibility:hidden}
 .gallery{align-items:center}
@@ -238,3 +231,38 @@ html:not([data-theme=light]) .portrait .day,[data-theme=light] .portrait .night{
 .scene:not(:has(video.loading)) .still{visibility:hidden}
 
 html.switching :is(button,a,summary){transition:none}
+
+/* Tablets keep the full navigation above 760px. Portrait follows the
+   camera sequence while landscape retains the split stage layout. */
+@media (min-width:600px) and (max-width:1024px) and (orientation:portrait){
+ #home{align-items:flex-end}
+ .intro{width:min(78vw,57svh);margin:0 auto 13.5svh;text-align:center}
+ .intro .genre,.actions{justify-content:center;gap:clamp(14px,2vw,22px)}
+ .intro .genre{font-size:clamp(12px,1.65vw,16px)}
+ .intro .genre:before{display:none}
+ .intro h1{max-width:none;margin:2.2svh 0 1.65svh}
+ .intro p{font-size:clamp(16px,2.5vw,24px);margin-inline:auto}
+ .actions{margin-top:3.3svh}
+ .actions .pill{font-size:clamp(11px,1.45vw,14px);height:clamp(52px,5.3svh,64px);padding:0 3.5vw;gap:10px}
+ .base{bottom:3.5%;justify-content:space-between}
+ #motion{left:auto;right:0;transform:none}
+ .artist .portrait{width:min(115svh,180vw,1600px)}
+ .scene:after{background:linear-gradient(#030306dc,transparent 19%,transparent 40%,#060608 63%)}
+ [data-theme=light] .scene:after{background:linear-gradient(#e2f5ff,transparent 19%,transparent 39%,#fffaf0 63%)}
+}
+@media (min-width:600px) and (max-width:1199px){
+ #motion,.scroll span{width:44px;height:44px}
+ nav a,.filters button{min-height:44px}
+ .library{--pad:6vw}
+ .block{padding:68px 6vw}
+ .filters input{flex:1;min-width:min(100%,200px);max-width:100%}
+ .filters button{padding-inline:14px}
+ footer a{padding-block:13px}
+}
+@media (min-width:761px) and (max-width:1199px) and (orientation:landscape){
+ .intro{width:49vw}
+ .actions{gap:12px}
+ .actions .pill{padding-inline:1.8vw;font-size:clamp(10px,1.12vw,13px);gap:9px}
+ .intro p{font-size:1.8vw}
+ #motion{left:50%}
+}
