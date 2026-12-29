@@ -17,7 +17,7 @@ https://www.pexels.com/video/39204687/
 
 Dark mode is the default. The theme button saves a preference in local storage. Daylight uses crowd.mp4. The daylight.js build step embeds each original photo in SVG, with a generated daytime stage, clipped ivory shirt and body layers from the earlier AI edits and an unfiltered copy of the original head region.
 
-The kit, preset and lessons are demonstration content. Space Grotesk is bundled under OFL. The inline player loads after opt-in. SoundCloud supplies Mars and Fallout and may collect analytics. The iframe sandbox disallows popups and top navigation.
+The kit, preset and lessons are demonstration content. Space Grotesk is bundled under OFL. The release links open the corresponding tracks on Spotify. Explore on Spotify opens the artist profile. Sound previews play locally.
 
 On screens wider than 760px, except portrait tablets up to 1024px wide, the hero keeps show2.jpg or noon2.svg fixed over the audience footage. On phones and portrait tablets the camera cuts twice per loop between the crowd and the same theme-specific portrait. Reduced motion keeps the spotlight photograph still. The About gallery always uses the original show0.jpg and show3.jpg photos.
 

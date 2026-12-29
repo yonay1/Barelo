@@ -41,17 +41,79 @@ writeFileSync('dist/wordstage.svg',`<svg xmlns="http://www.w3.org/2000/svg" xmln
   <linearGradient id="edges"><stop offset="10%" stop-color="black"/><stop offset="17%" stop-color="white"/><stop offset="84%" stop-color="white"/><stop offset="91%" stop-color="black"/></linearGradient>
   <mask id="stage"><rect width="1584" height="1028" fill="url(#edges)"/></mask>
   <image id="wall" x="-15" y="-17" width="1600" height="1066" preserveAspectRatio="none" xlink:href="data:image/webp;base64,${asset('art/day0.webp')}"/>
-  <filter id="soft"><feGaussianBlur stdDeviation="3"/></filter>
-  <mask id="blend"><path fill="white" filter="url(#soft)" d="M651 410H891V606H797V618H670V585H631V495L651 480Z"/><path fill="white" d="M676 577H793V635H676Z"/></mask>
+  <filter id="soft"><feGaussianBlur stdDeviation="4"/></filter>
+  <!-- The mesh front sits below the deck rail and behind the audience. -->
+  <linearGradient id="fabricFront" x2="0" y2="1">
+   <stop stop-color="#24252a"/><stop offset=".16" stop-color="#393940"/>
+   <stop offset=".8" stop-color="#313237"/><stop offset="1" stop-color="#242529"/>
+  </linearGradient>
+  <pattern id="mesh" width="4" height="4" patternUnits="userSpaceOnUse">
+   <circle cx="2" cy="2" r="1.2" fill="#08090d" opacity=".27"/>
+  </pattern>
+  <path id="front" d="M65 60L1020 74V504L60 514Z"/>
+  <filter id="edge"><feGaussianBlur stdDeviation="2.6"/></filter>
+  <mask id="crowdCut">
+   <use xlink:href="#front" fill="white"/>
+   <path filter="url(#edge)" d="M154 545L183 500L210 475L204 426Q208 364 244 308Q270 284 345 299Q405 310 423 420L455 494L480 505L554 505L554 490H750L754 441Q757 408 799 399L850 381L849 325L826 296L832 284Q812 225 867 207L902 201Q898 179 917 181Q939 183 918 211Q954 222 946 281L953 294L942 332L942 381L1036 408L1040 558Z"/>
+  </mask>
+  <!-- Feather the silhouette at the source resolution, leaving face pixels untouched. -->
+  <filter id="feather" color-interpolation-filters="sRGB">
+   <feGaussianBlur stdDeviation="2.6"/>
+  </filter>
+  <filter id="curls"><feGaussianBlur stdDeviation="1.45"/></filter>
+  <mask id="performer" maskUnits="userSpaceOnUse" x="0" y="0" width="580" height="770">
+   <!-- Keep the dark headphone housing and curls together at the original contour. -->
+   <path fill="white" filter="url(#curls)" d="
+    M66 155 L57 147 Q53 139 48 133 Q45 129 45 118
+    L46 112 Q48 106 46 99 L45 90 Q43 83 44 76
+    Q42 69 46 63 Q47 60 53 59 Q55 54 61 53
+    Q66 48 72 49 Q77 48 81 43 L86 37 Q100 28 114 24 Q132 20 150 24
+    Q166 27 179 37 L190 45 Q199 49 201 56
+    Q207 57 207 64 Q220 65 224 77 L227 92
+    L195 81 L160 54 L110 55 L69 90 L72 132 L70 151Z"/>
+   <path filter="url(#feather)" fill="white" fill-rule="evenodd" d="
+    M49 112 Q45 102 48 95 Q44 89 50 82 Q47 76 53 71 Q50 65 58 62 Q58 55 67 53 Q68 45 76 46 Q80 39 87 40 Q89 34 95 34
+    Q98 28 105 30 Q110 24 116 26 Q122 21 127 25 Q135 22 141 27 Q149 24 154 31 Q163 29 168 38 Q177 37 182 47 Q187 46 192 57 L199 65 Q221 68 227 98
+    Q236 116 230 138 L215 149 Q217 177 246 202 Q270 212 300 214
+    L355 225 Q393 236 421 285 Q446 328 495 443 L476 452
+    Q508 508 517 610 L526 631 L521 637 Q546 651 559 665
+    Q573 703 554 760 Q545 756 544 745 L533 731 L526 682
+    Q521 662 500 675 Q496 683 506 700 Q515 721 505 728
+    Q497 733 491 709 Q468 688 478 641 L472 625 Q460 580 439 539
+    L418 479 L409 482 L402 469 Q418 542 412 602 Q421 676 441 693 L448 729
+    Q392 716 349 724 L286 732 L249 730 L211 721 L166 725 L132 720
+    Q137 670 136 627 L130 672 L126 705 Q118 714 113 699 L112 721
+    Q107 731 98 724 L95 738 Q84 744 82 736 L78 697 Q55 697 49 676
+    Q40 665 60 629 L61 616 Q34 564 45 526 L22 517
+    Q31 477 41 402 L51 347 Q59 307 99 286 L137 261
+    Q123 243 111 216 Q88 218 77 205 L74 172 Q66 143 49 112 Z
+    M100 533 Q112 528 124 502 L143 515 Q135 561 144 598
+    Q136 629 133 661 Q116 637 104 602 Q101 561 100 533 Z"/>
+  </mask>
+  <!-- Restore the deck fronts from the stage photo below the hands. -->
+  <clipPath id="deck"><path d="M702 631L726 631L728 624.8L774.3 625.3L775.2 631.6L788 632.5H829V649H702Z"/></clipPath>
+  <mask id="booth" maskUnits="userSpaceOnUse" x="0" y="0" width="805" height="755">
+   <path fill="white" filter="url(#edge)" d="M556 22L606 13L640 12L659 63L665 157L661 175L664 200L617 201L606 189L596 184L592 148Z"/>
+   <path transform="translate(0 40)" fill="white" filter="url(#soft)" d="M8 207L155 199L167 149L186 116L183 83L116 69L118 29L215 9L275 21L264 110L285 181L301 201L766 203L789 209L785 554L728 529L518 585L504 623H407L408 709H360L350 648L211 650L150 502L12 421Z"/>
+  </mask>
+  <mask id="clean">
+   <path fill="white" filter="url(#soft)" transform="translate(625 400)" d="M32 10H268V190H181V210H44V178H5V104L32 81Z"/>
+   <path fill="white" transform="translate(625 400)" d="M50 172H169V231L148 230L124 221L100 225L87 221L54 230Z"/>
+  </mask>
  </defs>
  <use xlink:href="#wall" mask="url(#stage)"/>
- <g mask="url(#blend)">
-  <svg x="625" y="400" width="280" height="240" viewBox="0 0 1355 1160">
-   <defs>
-    <clipPath id="cup"><path d="M354 349L363 259L405 184Q467 128 558 158Q555 171 521 175Q448 210 431 290Q478 305 476 367L458 405Q402 414 354 349Z"/></clipPath>
-   </defs>
-   <image width="1355" height="1160" xlink:href="data:image/webp;base64,${asset('art/short.webp')}"/>
-   <image x="330" y="120" width="260" height="305" clip-path="url(#cup)" xlink:href="data:image/webp;base64,${asset('art/headphones.webp')}"/>
-  </svg>
+ <g transform="translate(375 640) scale(.5)" mask="url(#crowdCut)">
+  <use xlink:href="#front" fill="url(#fabricFront)"/>
+  <use xlink:href="#front" fill="url(#mesh)"/>
  </g>
+ <image mask="url(#clean)" x="625" y="400" width="280" height="240" xlink:href="data:image/webp;base64,${asset('art/screen.webp')}"/>
+ <g fill="#161420" opacity=".42" filter="url(#soft)">
+  <ellipse cx="691" cy="633" rx="10" ry="2.6"/>
+  <ellipse cx="809" cy="633" rx="10" ry="3"/>
+ </g>
+ <g transform="translate(664 429.5) scale(.277)">
+  <image mask="url(#performer)" width="580" height="770" xlink:href="data:image/webp;base64,${asset('art/artist-photo.webp')}"/>
+ </g>
+ <use xlink:href="#wall" clip-path="url(#deck)"/>
+ <image mask="url(#booth)" width="805" height="755" transform="translate(490 540) scale(.5)" xlink:href="data:image/webp;base64,${asset('art/booth.webp')}"/>
 </svg>`)

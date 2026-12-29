@@ -106,48 +106,40 @@ function catalog(){
 if(get('.collection'))catalog()
 let setReel
 if(get('#home')){
- const tracks=[{title:'Mars',id:'2218790642'},{title:'Fallout',id:'1981770059'}]
- const stream=get('#stream'), widget=get('#widget'),permission=get('#permission')
- let selected,back
- function loadTrack(){
-  const frame=document.createElement('iframe')
-  frame.title=selected.title+' by BARELO — SoundCloud player'
-  frame.allow='autoplay; encrypted-media'
-  // Allow the cross-origin player to run, but prohibit popups and top navigation.
-  frame.sandbox='allow-scripts allow-same-origin'
-  frame.referrerPolicy='no-referrer'
-  const url=new URL('https://w.soundcloud.com/player/')
-  url.search=new URLSearchParams({
-    url:'https://api.soundcloud.com/tracks/'+selected.id,
-    auto_play:'true',visual:'false',show_artwork:'false',show_user:'false',
-    show_comments:'false',show_reposts:'false',show_teaser:'false',
-    buying:'false',sharing:'false',download:'false',liking:'false',hide_related:'true'
-  })
-  frame.src=url
-  widget.replaceChildren(frame)
-  get('#tip').hidden=false
+ const player=new Audio()
+ let active
+ const status=get('#preview-status')
+ function stopSample(){
+  player.pause()
+  if(!active)return
+  active.classList.remove('playing')
+  active.setAttribute('aria-label',active.getAttribute('aria-label').replace('Pause','Play'))
+  active.style.removeProperty('--time')
+  active=null
  }
- function listen(track){
-  if(stream.hidden)back=document.activeElement
-  const change=selected!==track
-  selected=track
-  get('#track').textContent='BARELO — '+track.title
-  stream.hidden=false
-  if(permission.hidden && (change||!widget.childElementCount))loadTrack()
-  get(permission.hidden?'#close':'#allow').focus({preventScroll:true})
+ player.onended=stopSample
+ player.ontimeupdate=()=>{
+  if(active&&player.duration)active.style.setProperty('--time',player.currentTime/player.duration*100+'%')
  }
- get('#allow').onclick=()=>{
-  permission.hidden=true
-  loadTrack()
-  get('#close').focus({preventScroll:true})
+ for(const button of document.querySelectorAll('.sample')){
+  button.onclick=async()=>{
+   const same=button===active
+   stopSample()
+   if(same)return
+   status.textContent=''
+   active=button
+   button.classList.add('playing')
+   button.setAttribute('aria-label',button.getAttribute('aria-label').replace('Play','Pause'))
+   player.src=button.dataset.sound+'.wav'
+   try{await player.play()}catch(error){
+    if(active===button&&error.name!=='AbortError'){
+     stopSample()
+     status.textContent='Preview unavailable. Open Sounds to download the files.'
+    }
+   }
+  }
  }
- document.querySelectorAll('.row').forEach((row,i)=>row.onclick=()=>listen(tracks[i]))
- get('#close').onclick=()=>{
-  widget.replaceChildren()
-  stream.hidden=true
-  back?.focus({preventScroll:true})
- }
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!stream.hidden)get('#close').click()})
+ window.addEventListener('pagehide',stopSample)
  const mode=matchMedia('(prefers-reduced-motion: reduce)')
  let reduced=mode.matches
  const motion=get('#motion'),video=get('video')

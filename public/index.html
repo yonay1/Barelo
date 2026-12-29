@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self';connect-src 'self';frame-src https://w.soundcloud.com;object-src 'none';base-uri 'none';form-action 'none';style-src 'self' 'unsafe-inline'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';connect-src 'self';frame-src 'none';object-src 'none';base-uri 'none';form-action 'none';style-src 'self' 'unsafe-inline'">
 <title>BARELO — Producer, Songwriter & Sound Engineer</title>
 <link rel="icon" href="mark.svg?v=ink">
 <link rel="preload" as="image" href="wordstage.svg">
 <link rel="preload" as="image" href="quick/crowd.webp">
 <link rel="preload" as="image" href="quick/show2.webp">
 <link rel="preload" as="image" href="quick/night.webp">
-<script src="theme.js?v=live0"></script>
+<script src="theme.js?v=studio"></script>
 <link rel="stylesheet" href="main.css">
-<link rel="stylesheet" href="style.css?v=ink">
-<script type="module" src="main.js?v=live0"></script>
+<link rel="stylesheet" href="style.css?v=spotify">
+<script type="module" src="main.js?v=spotify"></script>
 </head>
 <body>
 <main>
@@ -46,19 +46,32 @@
 </div>
 </section>
 <section id="music" class="block"><div class="genre">01 / Music</div><h2>Releases</h2>
-<button class="row"><span>Mars</span><small>BARELO</small><span class="play"></span></button>
-<button class="row"><span>Fallout</span><small>BARELO</small><span class="play"></span></button>
+<a class="row" href="https://open.spotify.com/track/2Ext9DlTYZ7PzzCJlrqqUp" target="_blank" rel="noopener noreferrer" aria-label="Play Mars by BARELO on Spotify (opens in a new tab)"><span>Mars</span><small>BARELO · Spotify</small><span class="play"></span></a>
+<a class="row" href="https://open.spotify.com/track/0Yv35umrXt5hQbTqyFKcxF" target="_blank" rel="noopener noreferrer" aria-label="Play Fallout by BARELO on Spotify (opens in a new tab)"><span>Fallout</span><small>BARELO · Spotify</small><span class="play"></span></a>
+<a class="pill" href="https://open.spotify.com/artist/4i9YabrfRMDgNQQ1DeUa86" target="_blank" rel="noopener noreferrer" aria-label="Explore BARELO on Spotify (opens in a new tab)">Explore on Spotify <span aria-hidden="true">↗</span></a>
 </section>
-<section id="about" class="block"><div class="genre">02 / About</div><h2>BARELO</h2><p>BARELO is a producer, songwriter and sound engineer working across EDM, house and melodic electronic music. His studio library brings the elements of a track into your own sessions, from the first drum pattern to the final mix.</p><div class="gallery"><img loading="lazy" src="show0.jpg" width="1600" height="1028" alt="BARELO on stage behind the decks"><img loading="lazy" src="show3.jpg" width="1600" height="1066" alt="BARELO performing with his arms raised"></div><p class="credit">Live photography by Idan Horta · MEGATICKETS</p><a href="#home" class="pill">Back to stage ↑</a></section>
+<section class="block spotlight" id="sounds" aria-labelledby="sounds-heading">
+<div class="spot-title"><div class="genre">02 / Sounds</div><h2 id="sounds-heading">Studio sounds</h2></div>
+<div class="previews">
+<button type="button" class="sample" data-sound="impact" aria-label="Play Impact drums">
+<span class="sample-icon"></span><span><small>Sample pack</small>Impact drums</span><span class="wave"></span>
+</button>
+<button type="button" class="sample" data-sound="glass" aria-label="Play Glass pluck">
+<span class="sample-icon"></span><span><small>Sampler preset</small>Glass pluck</span><span class="wave"></span>
+</button>
+<span role="status" id="preview-status"></span>
+</div>
+<a href="sounds.html" class="pill">View all sounds <span aria-hidden="true">→</span></a>
+</section>
+<section class="block spotlight" id="lessons" aria-labelledby="lessons-heading">
+<div class="spot-title"><div class="genre">03 / Lessons</div><h2 id="lessons-heading">Production lessons</h2></div>
+<div class="previews">
+<details data-category="Rhythm"><summary><small>Rhythm</small>Build a house groove</summary><p>Set your tempo to 126 BPM. Load the kick from <a href="sounds.html#impact">Impact drums</a> on every quarter note and place the clap on beats two and four. Add a hat halfway between each kick. Loop two bars, then lower every second hat by 3 dB. Listen to how the quieter hits change the pulse.</p></details>
+<details data-category="Songwriting"><summary><small>Songwriting</small>Write a melodic hook</summary><p>Unzip <a href="sounds.html#glass">Glass pluck</a>, keep both files together and load Glass.sfz in an SFZ sampler and make a one-bar MIDI clip. Enter D4, A4, F4 and E4 as eighth notes, then repeat the phrase with C5 in place of E4. Leave the final eighth note empty every fourth bar to make space for the next downbeat.</p></details>
+</div>
+<a href="lessons.html" class="pill">View all lessons <span aria-hidden="true">→</span></a>
+</section>
+<section id="about" class="block"><div class="genre">04 / About</div><h2>BARELO</h2><p>BARELO is a producer, songwriter and sound engineer working across EDM, house and melodic electronic music. His studio library brings the elements of a track into your own sessions, from the first drum pattern to the final mix.</p><div class="gallery"><img loading="lazy" src="show0.jpg" width="1600" height="1028" alt="BARELO on stage behind the decks"><img loading="lazy" src="show3.jpg" width="1600" height="1066" alt="BARELO performing with his arms raised"></div><p class="credit">Live photography by Idan Horta · MEGATICKETS</p><a href="#home" class="pill">Back to stage ↑</a></section>
 </main>
-<aside hidden id="stream" aria-label="Music player">
-<div><strong id="track" aria-live="polite">Music player</strong><button id="close" aria-label="Stop and close player">×</button></div>
-<section id="permission">
-<p>Play here with SoundCloud. The embedded player may use cookies and collect listening data.</p>
-<button id="allow" class="pill primary"><span class="play"></span>Load player &amp; play</button>
-</section>
-<div id="widget"></div>
-<p id="tip" hidden>Use the orange play button above if playback doesn’t start.</p>
-</aside>
-<noscript><style>#menu,.row{display:none}nav{display:flex!important}</style>Enable JavaScript for the music player.</noscript>
+<noscript><style>#menu,.sample{display:none}nav{display:flex!important}</style>Enable JavaScript to hear the sound samples.</noscript>
 </body></html>
