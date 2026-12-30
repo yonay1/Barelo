@@ -151,7 +151,7 @@ if(get('#home')){
  // and ends at rest, including when playback wraps at 16 seconds.
  const cutaways=[{start:3,end:7.3,side:1},{start:11,end:15.3,side:-1}]
  let pans=[]
- let resumeAt=null
+
  function syncPan(){
   for(const animation of pans){
     animation.currentTime=video.currentTime*1000
@@ -163,15 +163,15 @@ if(get('#home')){
   for(const animation of pans)animation.cancel()
   pans=[]
   delete artist.dataset.shot
-  if(!stackedHero.matches||reduced||video.error)return
+  if(!light()||!stackedHero.matches||reduced||video.error)return
   if(paused||video.readyState<2){
-   const time=resumeAt??video.currentTime
+   const time=video.currentTime
    if(cutaways.some(({start,end})=>time>=start&&time<end))artist.dataset.shot='crowd'
    return
   }
   const timing={duration:16000,iterations:Infinity,fill:'both'}
   const portrait=[],crowd=[]
-  const travel=light()?15:39
+  const travel=15
   function frame(time,side,showArtist){
    const key={offset:time/16,easing:'cubic-bezier(.45,0,.24,1)'}
    portrait.push({...key,translate:(showArtist?0:side*48)+'vw 0',opacity:showArtist?1:0})
@@ -188,48 +188,64 @@ if(get('#home')){
   pans.push(artist.querySelector('.lights').animate(portrait,timing),video.animate(crowd,timing))
   syncPan()
  }
- stackedHero.addEventListener('change',mobileEdit)
- video.addEventListener('loadedmetadata',()=>{
-  if(resumeAt!==null&&resumeAt>0)video.currentTime=resumeAt
+ const mobileNight=()=>stackedHero.matches&&!light()
+ const reelFile=()=>mobileNight()?'night-mobile.mp4':reelURL()+'.mp4'
+ let photoTimer
+ function showPhoto(){
+  clearTimeout(photoTimer)
+  artist.classList.remove('film')
+  photoTimer=setTimeout(()=>{
+   photoTimer=null
+   playback()
+  },2500)
+ }
+ function resetSequence(){
+  clearTimeout(photoTimer)
+  photoTimer=null
+  artist.classList.remove('film')
+  video.loop=!mobileNight()
+  video.preload=mobileNight()&&!reduced?'auto':'none'
+  if(mobileNight()&&!reduced)showPhoto()
+ }
+ video.addEventListener('ended',()=>{
+  if(mobileNight()&&video.ended&&!reduced)showPhoto()
  })
+ stackedHero.addEventListener('change',()=>light()?mobileEdit():setReel())
  function revealReel(){
   if(video.readyState>=2&&!video.seeking)video.classList.remove('loading')
  }
  video.addEventListener('seeked',revealReel)
  video.addEventListener('loadeddata',()=>{
   revealReel()
-  resumeAt=null
+
   mobileEdit()
  })
  video.addEventListener('error',()=>{delete artist.dataset.shot})
- video.addEventListener('playing',syncPan)
+ video.addEventListener('playing',()=>{if(mobileNight()&&!photoTimer&&!reduced)artist.classList.add('film');else syncPan()})
  video.addEventListener('seeked',syncPan)
  for(const event of ['pause','waiting'])video.addEventListener(event,()=>pans.forEach(p=>p.pause()))
  video.addEventListener('timeupdate',()=>{
   if(pans.length&&Math.abs(pans[0].currentTime%16000-video.currentTime*1000)>100)syncPan()
  })
  setReel=()=>{
-  // Hold the current portrait during buffering instead of jumping back
-  // to the first crowd shot on every theme change.
-  resumeAt=reduced?0:(resumeAt??video.currentTime)
+  resetSequence()
+  mobileEdit()
   video.classList.add('loading')
   video.poster=reelURL()+'.webp'
   if(reduced){
    video.removeAttribute('src')
    video.load()
   }else{
-   video.src=reelURL()+'.mp4'
+   video.src=reelFile()
    if(paused)video.load()
   }
-  if(pans.length&&!reduced){
-   for(const animation of pans)animation.pause()
-  }else mobileEdit()
   playback()
  }
  function playback(){
   if(visible&&!document.hidden&&!paused&&!reduced){
-    const file=reelURL()+'.mp4'
+    const file=reelFile()
     if(video.getAttribute('src')!==file)video.src=file
+    if(photoTimer)return
     video.play().catch(()=>{})
   }else video.pause()
  }
@@ -258,5 +274,6 @@ if(get('#home')){
  }
  motion.onclick=()=>{paused=!paused;configure()}
  mode.addEventListener('change',event=>{reduced=event.matches;configure()})
+ resetSequence()
  configure()
 }

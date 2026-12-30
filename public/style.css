@@ -108,7 +108,7 @@ h1{margin:20px auto 15px;max-width:470px}
   mask-image:linear-gradient(transparent,black 12%,black 80%,transparent 94%);
 }
 /* Extra width lets the camera traverse the audience without exposing a seam. */
-.scene :is(video,.still){width:190%;left:-45%}
+.scene :is(video,.still){width:100%;left:0}
 .artist[data-shot="crowd"] .portrait{visibility:hidden}
 .scene:after{background:linear-gradient(#030306b0,transparent 17%,transparent 41%,#060608 64%)}
 }
@@ -297,3 +297,24 @@ header a:has(.mark){display:flex;align-items:center;min-width:44px;min-height:44
 #music .pill{margin-top:28px}
 #music .row{gap:12px}
 #music .row small{margin-right:1.5vw}
+
+/* Frame the portrait clip beside the desktop photo and let its own pan
+   fill the stacked layout. Keep the poster aligned with the first frame. */
+html:not([data-theme=light]) .scene :is(video,.still){
+ width:54%;object-position:50% 55%;background-position:50% 55%;
+ filter:brightness(1.6);mask-image:linear-gradient(90deg,black 65%,transparent)
+}
+@media (max-width:760px), (max-width:1024px) and (orientation:portrait){
+ html:not([data-theme=light]) .scene :is(video,.still){
+  width:100%;height:68%;mask-image:none;filter:brightness(1.12)
+ }
+}
+@media (min-width:1025px), (min-width:761px) and (orientation:landscape){
+ html:not([data-theme=light]) .scene:after{
+  background:linear-gradient(90deg,#03030791,#05050955 36%,transparent 60%),linear-gradient(#040408ad,transparent 24%,transparent 64%,#060608 98%)
+ }
+}
+@media (max-width:760px), (max-width:1024px) and (orientation:portrait){
+ html:not([data-theme=light]) .scene .artist{transition:opacity .5s ease-in-out}
+ html:not([data-theme=light]) .scene .artist.film{opacity:0}
+}

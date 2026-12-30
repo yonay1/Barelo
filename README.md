@@ -6,20 +6,14 @@ Run `npm ci --ignore-scripts` and `npm run build`. Serve dist over HTTP with byt
 ## Assets and privacy
 
 Performance photographs supplied via Google Drive, credited to Idan Horta and MEGATICKETS. Verify promotional rights before publishing. Photos are shown in their original rectangular frames with responsive positioning and edge fades.
-
-The two locally edited 16-second reels use illustrative stock footage. Night sources follow. Pexels license https://www.pexels.com/license/
-https://www.pexels.com/video/34059094/
-https://www.pexels.com/video/26744501/
-https://www.pexels.com/video/26744705/
-https://www.pexels.com/video/26744649/
-https://www.pexels.com/video/34059053/
+Dark mode plays the muted Drive clip from 00:06 to 00:20. Phones and portrait tablets show a photo for 2.5 seconds before each play. Desktop adds Pexels crowd footage (26744501, 26744705, 26744649).
 https://www.pexels.com/video/39204687/
 
 Dark mode is the default. The theme button saves a preference in local storage. Daylight uses crowd.mp4. The daylight.js build step embeds each original photo in SVG, with a generated daytime stage, clipped ivory shirt and body layers from the earlier AI edits and an unfiltered copy of the original head region.
 
 The kit, preset and lessons are demonstration content. Space Grotesk is bundled under OFL. The release links open the corresponding tracks on Spotify. Explore on Spotify opens the artist profile. Sound previews play locally.
 
-On screens wider than 760px, except portrait tablets up to 1024px wide, the hero keeps show2.jpg or noon2.svg fixed over the audience footage. On phones and portrait tablets the camera cuts twice per loop between the crowd and the same theme-specific portrait. Reduced motion keeps the spotlight photograph still. The About gallery always uses the original show0.jpg and show3.jpg photos.
+Light mode retains wordstage.svg and the 16-second crowd reel.
 
 The light-mode reel uses two color-graded Pexels audience clips. The stock footage illustrates the festival atmosphere. It does not document a BARELO performance.
 https://www.pexels.com/video/3722010/
