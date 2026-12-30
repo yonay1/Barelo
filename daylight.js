@@ -36,6 +36,8 @@ for(const [id,{origin:[x,y],offset:[dx,dy],portrait,outfit,wall:[left,up,width,h
 </svg>`)
 }
 
+// Reuse the hero's vector paths at their original aspect ratio on the LED wall.
+const wordmark = readFileSync('public/word.svg','utf8').replace('fill="white"', 'fill="#ffad9a"')
 writeFileSync('dist/wordstage.svg',`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1584" height="1028" viewBox="0 0 1584 1028">
  <defs>
   <linearGradient id="edges"><stop offset="10%" stop-color="black"/><stop offset="17%" stop-color="white"/><stop offset="84%" stop-color="white"/><stop offset="91%" stop-color="black"/></linearGradient>
@@ -91,29 +93,110 @@ writeFileSync('dist/wordstage.svg',`<svg xmlns="http://www.w3.org/2000/svg" xmln
     Q136 629 133 661 Q116 637 104 602 Q101 561 100 533 Z"/>
   </mask>
   <!-- Restore the deck fronts from the stage photo below the hands. -->
-  <clipPath id="deck"><path d="M702 631L726 631L728 624.8L774.3 625.3L775.2 631.6L788 632.5H829V649H702Z"/></clipPath>
-  <mask id="booth" maskUnits="userSpaceOnUse" x="0" y="0" width="805" height="755">
-   <path fill="white" filter="url(#edge)" d="M556 22L606 13L640 12L659 63L665 157L661 175L664 200L617 201L606 189L596 184L592 148Z"/>
-   <path transform="translate(0 40)" fill="white" filter="url(#soft)" d="M8 207L155 199L167 149L186 116L183 83L116 69L118 29L215 9L275 21L264 110L285 181L301 201L766 203L789 209L785 554L728 529L518 585L504 623H407L408 709H360L350 648L211 650L150 502L12 421Z"/>
+  <filter id="rim"><feGaussianBlur stdDeviation=".72"/></filter>
+  <mask id="deck" maskUnits="userSpaceOnUse" x="697" y="617" width="138" height="40">
+   <path fill="white" filter="url(#rim)" d="M702 630Q706 628 710 629L711 626H718L719.6 623.4L774 624.3L775 631L787 632H829V649H702Z"/>
   </mask>
+  <mask id="wrist">
+   <path fill="white" filter="url(#edge)" d="M556 22L606 13L640 12L659 63L665 157L661 175L664 200L617 201L606 189L596 184L592 148Z"/>
+  </mask>
+  <mask id="booth" maskUnits="userSpaceOnUse" x="0" y="0" width="805" height="755">
+   <path fill="white" filter="url(#curls)" d="M190 118L190 93H195L197 81L228 74L258 79L260 83V116L255 119L249 120L251 129L260 127L262 142L250 148L248 166L244 183H205L204 163L193 162L192 152L197 148L191 135L194 131L207 133L208 121L190 118Z"/>
+
+   <path transform="translate(0 40)" fill="white" filter="url(#soft)" d="M8 207L155 199L181 176L203 153H244L268 194L301 201L766 203L789 209L785 554L728 529L518 585L504 623H407L408 709H360L350 648L211 650L150 502L12 421Z"/>
+  </mask>
+  <!-- One continuous camera and tripod, with focus matched to the nearby deck. -->
+  <filter id="lens" color-interpolation-filters="sRGB">
+   <feGaussianBlur stdDeviation=".96"/>
+   <feComponentTransfer>
+    <feFuncR type="linear" slope=".93" intercept=".043"/>
+    <feFuncG type="linear" slope=".93" intercept=".045"/>
+    <feFuncB type="linear" slope=".93" intercept=".05"/>
+   </feComponentTransfer>
+  </filter>
+  <mask id="equipment" maskUnits="userSpaceOnUse" x="0" y="0" width="1584" height="1028">
+   <rect width="1584" height="1028" fill="white"/>
+   <!-- Clear loose leads inside the yokes and beside the four lamp stands. -->
+   <g filter="url(#rim)">
+    <path d="M933 395H1017V491H933Z M962 497H971V504H962Z M984 497H998V512H984Z
+      M925 625H966V673H925Z M983.5 615L992 641L998 669L1002 718H989L987 670L988 645L984 639Z"/>
+    <path d="M594 460H646V477H594Z M616 516H622V580H615Z M620 503H634V622H620L621 602L620 570Z"/>
+    <path d="M1270 472H1329V487H1270Z M1277 496H1287L1294 572H1277Z M1323 647H1330V672H1323Z"/>
+    <path d="M263 458H322V477H263Z M294 497H317L296 591H293Z M298 655H311L300 690H298Z M276 617H284L278 648H269Z"/>
+   </g>
+   <path filter="url(#rim)" d="M548 573H602V581H623V626L551 620Z M629 593H679V626H654L641 623H629Z"/>
+  </mask>
+  <!-- Blend an uninterrupted section of the deck rail beneath the mixer. -->
+  <mask id="rail" maskUnits="userSpaceOnUse" x="610" y="610" width="80" height="45">
+   <path fill="white" filter="url(#rim)" d="M609 622L672 624L677 632L609 632Z"/>
+  </mask>
+  <!-- Key out the bright screen while retaining the dark lighting rig and cables. -->
+  <filter id="rig" color-interpolation-filters="sRGB">
+   <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 -5 0 3 0"/>
+  </filter>
+  <filter id="diffuse"><feGaussianBlur stdDeviation="2.1"/></filter>
+  <pattern id="led" patternUnits="userSpaceOnUse" width="6" height="6">
+   <path d="M0 0H6M0 0V6" stroke="#164979" opacity=".065" stroke-width="2"/>
+   <circle cx="3" cy="3" r="1.8" fill="white" opacity=".065"/>
+  </pattern>
+  <!-- Keep the photographed cabinet face and seat it in a continuous steel yoke. -->
+  <linearGradient id="steel" x2="1" y2=".2">
+   <stop stop-color="#252532"/><stop offset=".43" stop-color="#44444b"/><stop offset="1" stop-color="#263948"/>
+  </linearGradient>
+  <clipPath id="cabinet"><rect x="943.5" y="402" width="60" height="56" rx="1"/></clipPath>
+  <g id="speaker">
+   <path d="M939.5 429H1009" stroke="#222533" stroke-width="7"/>
+   <path d="M939 425V493H1009V425" fill="none" stroke="url(#steel)" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.6"/>
+   <rect x="942" y="400.6" width="63" height="60" rx="1.7" fill="url(#steel)"/>
+   <use xlink:href="#wall" clip-path="url(#cabinet)"/>
+   <path d="M944 401.8H1003M943 403V457" stroke="#b2b8c5" opacity=".27"/>
+   <path d="M943.5 459H1003.5" stroke="#151822" opacity=".62"/>
+   <g fill="#494d56" stroke="#1e2431" stroke-width="1.4">
+    <circle cx="939" cy="429" r="2.3"/><circle cx="1009" cy="429" r="2.3"/>
+   </g>
+  </g>
+  <clipPath id="lamps"><path d="M247 397H308L324 402V457H247Z M577 396H638L644 416V458H577Z M1266 399H1330V465H1266Z"/></clipPath>
+  <clipPath id="display">
+   <path d="M152 174H1460V713H1119L1060 655L994 717H918V664L877 647V621H680V629L612 628L593 620H438V644H403V651H336L290 696V716H152Z"/>
+  </clipPath>
   <mask id="clean">
    <path fill="white" filter="url(#soft)" transform="translate(625 400)" d="M32 10H268V190H181V210H44V178H5V104L32 81Z"/>
    <path fill="white" transform="translate(625 400)" d="M50 172H169V231L148 230L124 221L100 225L87 221L54 230Z"/>
   </mask>
+ <g id="backdrop">
+  <use xlink:href="#wall"/>
+  <image mask="url(#clean)" x="625" y="400" width="280" height="240" xlink:href="data:image/webp;base64,${asset('art/screen.webp')}"/>
+ </g>
  </defs>
- <use xlink:href="#wall" mask="url(#stage)"/>
+ <g mask="url(#stage)">
+  <use xlink:href="#backdrop"/>
+  <g clip-path="url(#display)">
+   <rect x="152" y="174" width="1308" height="544" fill="#85d5ff"/>
+   <g filter="url(#diffuse)">
+    ${wordmark.replace('<svg ', '<svg x="174" y="171" width="1220" height="532" ')}
+   </g>
+   <rect x="152" y="174" width="1308" height="544" fill="url(#led)"/>
+   <g mask="url(#equipment)"><use xlink:href="#backdrop" filter="url(#rig)"/></g>
+   <use xlink:href="#wall" clip-path="url(#lamps)"/>
+   <use xlink:href="#speaker" filter="url(#rim)"/>
+  </g>
+ </g>
  <g transform="translate(375 640) scale(.5)" mask="url(#crowdCut)">
   <use xlink:href="#front" fill="url(#fabricFront)"/>
   <use xlink:href="#front" fill="url(#mesh)"/>
  </g>
- <image mask="url(#clean)" x="625" y="400" width="280" height="240" xlink:href="data:image/webp;base64,${asset('art/screen.webp')}"/>
  <g fill="#161420" opacity=".42" filter="url(#soft)">
   <ellipse cx="691" cy="633" rx="10" ry="2.6"/>
   <ellipse cx="809" cy="633" rx="10" ry="3"/>
  </g>
+ <g mask="url(#rail)"><use xlink:href="#wall" transform="translate(170 -4)"/></g>
  <g transform="translate(664 429.5) scale(.277)">
   <image mask="url(#performer)" width="580" height="770" xlink:href="data:image/webp;base64,${asset('art/artist-photo.webp')}"/>
  </g>
- <use xlink:href="#wall" clip-path="url(#deck)"/>
- <image mask="url(#booth)" width="805" height="755" transform="translate(490 540) scale(.5)" xlink:href="data:image/webp;base64,${asset('art/booth.webp')}"/>
+ <use xlink:href="#wall" mask="url(#deck)"/>
+ <defs><image id="gearPhoto" width="805" height="755" xlink:href="data:image/webp;base64,${asset('art/booth.webp')}"/></defs>
+ <g transform="translate(490 540) scale(.5)">
+  <use xlink:href="#gearPhoto" filter="url(#lens)" mask="url(#booth)"/>
+  <use xlink:href="#gearPhoto" mask="url(#wrist)"/>
+ </g>
 </svg>`)
