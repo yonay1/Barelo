@@ -258,9 +258,14 @@ html.switching :is(button,a,summary){transition:none}
  #motion{left:50%}
 }
 [data-theme=light] .artist .lights{
- --still:none;
- aspect-ratio:1584/1028;
- transform:translate(-46.4%,-48%);
+ --still:none; width:65%;height:100%;inset:0 0 0 auto;transform:none;
+ mask-image:linear-gradient(90deg,transparent,black 32%);
+}
+[data-theme=light] .artist .day{object-position:52% center}
+@media (max-width:760px), (max-width:1024px) and (orientation:portrait){
+ [data-theme=light] .artist .lights{width:100%;mask-image:none}
+ [data-theme=light] .scene :is(.still,video:not(.started)){visibility:hidden}
+ [data-theme=light] .artist .day{object-position:56% center}
 }
 .mark{width:auto;height:clamp(40px,6svh,58px)}
 header a:has(.mark){display:flex;align-items:center;min-width:44px;min-height:44px}

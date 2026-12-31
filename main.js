@@ -190,7 +190,7 @@ if(get('#home')){
  }
  const mobileNight=()=>stackedHero.matches&&!light()
  const reelFile=()=>mobileNight()?'night-mobile.mp4':reelURL()+'.mp4'
- let photoTimer
+ let photoTimer,waitingForPhoto=false,sequence=0
  function showPhoto(){
   clearTimeout(photoTimer)
   artist.classList.remove('film')
@@ -200,17 +200,29 @@ if(get('#home')){
   },2500)
  }
  function resetSequence(){
+  const current=++sequence
   clearTimeout(photoTimer)
   photoTimer=null
+  waitingForPhoto=false
+  video.classList.remove('started')
   artist.classList.remove('film')
   video.loop=!mobileNight()
-  video.preload=mobileNight()&&!reduced?'auto':'none'
-  if(mobileNight()&&!reduced)showPhoto()
+  video.preload=stackedHero.matches&&!reduced?'auto':'none'
+  if(!stackedHero.matches||reduced)return
+  if(mobileNight())return showPhoto()
+  // Let the daylight portrait paint before starting the reel's opening
+  // photo interval. The muted clip buffers independently during this time.
+  waitingForPhoto=true
+  artist.querySelector('.day').decode().catch(()=>{}).then(()=>{
+   if(current!==sequence)return
+   waitingForPhoto=false
+   showPhoto()
+  })
  }
  video.addEventListener('ended',()=>{
   if(mobileNight()&&video.ended&&!reduced)showPhoto()
  })
- stackedHero.addEventListener('change',()=>light()?mobileEdit():setReel())
+ stackedHero.addEventListener('change',()=>setReel())
  function revealReel(){
   if(video.readyState>=2&&!video.seeking)video.classList.remove('loading')
  }
@@ -221,7 +233,11 @@ if(get('#home')){
   mobileEdit()
  })
  video.addEventListener('error',()=>{delete artist.dataset.shot})
- video.addEventListener('playing',()=>{if(mobileNight()&&!photoTimer&&!reduced)artist.classList.add('film');else syncPan()})
+ video.addEventListener('playing',()=>{
+  video.classList.add('started')
+  if(mobileNight()&&!photoTimer&&!reduced)artist.classList.add('film')
+  else syncPan()
+ })
  video.addEventListener('seeked',syncPan)
  for(const event of ['pause','waiting'])video.addEventListener(event,()=>pans.forEach(p=>p.pause()))
  video.addEventListener('timeupdate',()=>{
@@ -245,7 +261,7 @@ if(get('#home')){
   if(visible&&!document.hidden&&!paused&&!reduced){
     const file=reelFile()
     if(video.getAttribute('src')!==file)video.src=file
-    if(photoTimer)return
+    if(waitingForPhoto||photoTimer)return
     video.play().catch(()=>{})
   }else video.pause()
  }
@@ -273,7 +289,7 @@ if(get('#home')){
   stop=()=>{done=true;cleanup?.();ctx.revert();gsap.ticker.remove(raf);lenis.destroy();stop=null}
  }
  motion.onclick=()=>{paused=!paused;configure()}
- mode.addEventListener('change',event=>{reduced=event.matches;configure()})
+ mode.addEventListener('change',event=>{reduced=event.matches;if(!reduced)setReel();configure()})
  resetSequence()
  configure()
 }
